@@ -104,8 +104,11 @@ row 1 → test_fold=3
 row 2 → test_fold=3
 ```
 
-`--lines` applies to the **expanded** TSV (the script prints the total job
-count after expansion so you know the index range).
+`--lines` applies to the **expanded** TSV, not the original. So if you have
+3 original rows and `--grid test_fold=1;2;3`, the expanded TSV has 9 rows and
+`--lines=1-3` selects the first combo (test_fold=1) for all original rows.
+The script always prints the total job count after expansion so you know the
+full index range before using `--lines`.
 
 If KEY is already a column in the TSV, its value is overridden. If it is new,
 it is appended as an extra column.
